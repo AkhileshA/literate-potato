@@ -1,0 +1,8 @@
+[package]
+name = "module-04-udf-udaf"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+tokio.workspace = true

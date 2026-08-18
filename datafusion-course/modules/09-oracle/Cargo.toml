@@ -1,0 +1,9 @@
+[package]
+name = "module-09-oracle"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+datafusion-table-providers = { workspace = true, features = ["flight"] }
+tokio.workspace = true

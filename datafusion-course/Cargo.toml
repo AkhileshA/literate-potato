@@ -1,0 +1,52 @@
+[workspace]
+resolver = "2"
+members = [
+    "modules/01-hello-datafusion",
+    "modules/02-file-sources",
+    "modules/03-dataframe-sql",
+    "modules/04-udf-udaf",
+    "modules/05-postgres",
+    "modules/06-azure-blob",
+    "modules/07-kafka",
+    "modules/08-elasticsearch",
+    "modules/09-oracle",
+    "modules/10-custom-table-provider",
+    "modules/11-query-optimization",
+    "modules/12-production-tuning",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+# The Apache DataFusion query engine.
+datafusion = "54.1.0"
+# Arrow columnar format (version MUST match DataFusion's arrow dependency to
+# avoid two incompatible copies of Arrow in the tree).
+arrow = "58.3.0"
+arrow-flight = "58.3.0"
+# Generic object store abstraction (S3 / Azure Blob / GCS / local).
+# Version pinned to match DataFusion's own object_store dependency so the
+# Arc<dyn ObjectStore> types line up.
+object_store = { version = "0.13.2", features = ["azure", "aws"] }
+# Community TableProviders (Postgres, MySQL, SQLite, Flight SQL, ...).
+datafusion-table-providers = { version = "0.13.0", features = ["postgres"] }
+# Async runtime + helpers.
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+futures = "0.3"
+# Kafka client (builds librdkafka from source via cmake).
+rdkafka = { version = "0.39", features = ["cmake-build"] }
+# HTTP client (rustls so we don't need OpenSSL) for Elasticsearch etc.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+chrono = "0.4"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"

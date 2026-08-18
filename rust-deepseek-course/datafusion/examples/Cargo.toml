@@ -1,0 +1,93 @@
+[package]
+name = "df-examples"
+version = "0.1.0"
+edition = "2021"
+description = "Runnable examples for the rust-deepseek-course Arrow + DataFusion track"
+
+[dependencies]
+arrow = "58"
+parquet = "58"
+datafusion = "54"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+# --- Unit 06: external data sources -----------------------------------------
+rdkafka = { version = "0.39", features = ["tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures = "0.3"
+tokio-postgres = "0.7"
+oracle = "0.6"
+
+# A bin per example keeps `cargo run --bin NAME` dead simple.
+[[bin]]
+name = "arrow_hello"
+path = "../examples/arrow_hello.rs"
+
+[[bin]]
+name = "arrow_builders"
+path = "../examples/arrow_builders.rs"
+
+[[bin]]
+name = "arrow_schema"
+path = "../examples/arrow_schema.rs"
+
+[[bin]]
+name = "arrow_compute"
+path = "../examples/arrow_compute.rs"
+
+[[bin]]
+name = "arrow_ipc"
+path = "../examples/arrow_ipc.rs"
+
+[[bin]]
+name = "arrow_parquet"
+path = "../examples/arrow_parquet.rs"
+
+[[bin]]
+name = "df_hello"
+path = "../examples/df_hello.rs"
+
+[[bin]]
+name = "df_sql"
+path = "../examples/df_sql.rs"
+
+[[bin]]
+name = "df_dataframe"
+path = "../examples/df_dataframe.rs"
+
+[[bin]]
+name = "df_expr"
+path = "../examples/df_expr.rs"
+
+[[bin]]
+name = "df_udf"
+path = "../examples/df_udf.rs"
+
+[[bin]]
+name = "df_aggr"
+path = "../examples/df_aggr.rs"
+
+[[bin]]
+name = "df_ext_table"
+path = "../examples/df_ext_table.rs"
+
+[[bin]]
+name = "df_ext_rule"
+path = "../examples/df_ext_rule.rs"
+
+[[bin]]
+name = "df_kafka"
+path = "../examples/df_kafka.rs"
+
+[[bin]]
+name = "df_postgres"
+path = "../examples/df_postgres.rs"
+
+[[bin]]
+name = "df_oracle"
+path = "../examples/df_oracle.rs"
+
+[[bin]]
+name = "df_eval"
+path = "../examples/df_eval.rs"

@@ -1,0 +1,70 @@
+# External services used by the course modules.
+#
+#   docker compose up -d          # start everything
+#   docker compose down           # stop everything
+#   docker compose ps             # check status
+#
+# Oracle is intentionally absent: it has no official lightweight Docker image
+# and requires a real instance (Oracle 23ai+ exposes an Arrow Flight SQL
+# endpoint). See modules/09-oracle/README.md.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: datafusion-postgres
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./scripts/init-postgres.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: datafusion-azurite
+    command: "azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --loose"
+    ports:
+      - "10000:10000"
+
+  redpanda:
+    # Kafka-protocol compatible. Swap for apache/kafka if you need a strict
+    # Apache Kafka deployment; the rdkafka client code is identical.
+    image: docker.redpanda.com/redpandadata/redpanda:v24.2.1
+    container_name: datafusion-kafka
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --overprovisioned
+      - --node-id 0
+      - --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+      - --check=false
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q Healthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    container_name: datafusion-elasticsearch
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18

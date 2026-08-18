@@ -1,0 +1,8 @@
+[package]
+name = "module-12-production-tuning"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+tokio.workspace = true

@@ -1,0 +1,8 @@
+[package]
+name = "module-02-file-sources"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion = { workspace = true, features = ["avro"] }
+tokio.workspace = true

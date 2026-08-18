@@ -1,0 +1,8 @@
+[package]
+name = "module-01-hello-datafusion"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+tokio.workspace = true

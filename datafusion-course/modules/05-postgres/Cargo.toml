@@ -1,0 +1,9 @@
+[package]
+name = "module-05-postgres"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+datafusion-table-providers.workspace = true
+tokio.workspace = true

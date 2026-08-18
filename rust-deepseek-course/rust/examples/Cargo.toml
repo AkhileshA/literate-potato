@@ -1,0 +1,57 @@
+[package]
+name = "rust-examples"
+version = "0.1.0"
+edition = "2021"
+description = "Runnable examples for the rust-deepseek-course Rust track"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+
+# A bin per example keeps `cargo run --bin NAME` dead simple.
+[[bin]]
+name = "basics_hello"
+path = "../examples/basics_hello.rs"
+
+[[bin]]
+name = "basics_ownership"
+path = "../examples/basics_ownership.rs"
+
+[[bin]]
+name = "traits_generics"
+path = "../examples/traits_generics.rs"
+
+[[bin]]
+name = "lifetimes"
+path = "../examples/lifetimes.rs"
+
+[[bin]]
+name = "collections"
+path = "../examples/collections.rs"
+
+[[bin]]
+name = "iterators"
+path = "../examples/iterators.rs"
+
+[[bin]]
+name = "errors"
+path = "../examples/errors.rs"
+
+[[bin]]
+name = "threads"
+path = "../examples/threads.rs"
+
+[[bin]]
+name = "async_tokio"
+path = "../examples/async_tokio.rs"
+
+[[bin]]
+name = "macros"
+path = "../examples/macros.rs"
+
+[[bin]]
+name = "unsafe_ffi"
+path = "../examples/unsafe_ffi.rs"
+
+[[bin]]
+name = "modules"
+path = "../examples/modules.rs"

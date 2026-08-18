@@ -1,0 +1,10 @@
+[package]
+name = "module-10-custom-table-provider"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true

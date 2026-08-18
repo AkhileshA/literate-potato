@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+Cargo.lock
+*.parquet
+*.avro
+.DS_Store

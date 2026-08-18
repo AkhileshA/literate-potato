@@ -1,0 +1,8 @@
+[package]
+name = "module-03-dataframe-sql"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+tokio.workspace = true

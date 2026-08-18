@@ -1,0 +1,16 @@
+[package]
+name = "module-06-azure-blob"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+object_store.workspace = true
+tokio.workspace = true
+futures.workspace = true
+reqwest.workspace = true
+url.workspace = true
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+chrono = "0.4"

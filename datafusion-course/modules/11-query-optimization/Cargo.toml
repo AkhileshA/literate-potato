@@ -1,0 +1,8 @@
+[package]
+name = "module-11-query-optimization"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+datafusion.workspace = true
+tokio.workspace = true

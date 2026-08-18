@@ -1,0 +1,5 @@
+{"event":"page_view","user":"alice","ts":"2024-01-01T10:00:00Z"}
+{"event":"click","user":"bob","ts":"2024-01-01T10:01:00Z"}
+{"event":"purchase","user":"alice","ts":"2024-01-01T10:05:00Z"}
+{"event":"page_view","user":"carol","ts":"2024-01-01T10:10:00Z"}
+{"event":"click","user":"alice","ts":"2024-01-01T10:12:00Z"}

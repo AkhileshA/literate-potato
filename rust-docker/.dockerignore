@@ -1,0 +1,5 @@
+example/
+.git
+.gitignore
+README.md
+Makefile

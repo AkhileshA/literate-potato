@@ -1,0 +1,4 @@
+{"product": "Widget", "category": "Hardware", "stock": 120, "active": true}
+{"product": "Gadget",  "category": "Electronics", "stock": 45, "active": true}
+{"product": "Gizmo",   "category": "Hardware", "stock": 300, "active": true}
+{"product": "Doohickey","category": "Accessories", "stock": 0, "active": false}
